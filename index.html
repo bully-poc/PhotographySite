@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jane Doe — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16140f;
+    --paper: #f2ede4;
+    --amber: #c9762b;
+    --amber-dim: #7a4a1f;
+    --grey: #b7b1a2;
+    --line: rgba(242,237,228,0.14);
+    --panel: rgba(17,15,11,0.62);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ background: var(--bg); }
+
+  body{
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'Newsreader', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- Scrolling background frames ---------- */
+  .bg-scroll{
+    position: relative;
+    z-index: 1;
+  }
+
+  .bg-frame{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 32px;
+    position: relative;
+  }
+
+  .bg-frame::after{
+    content: attr(data-tag);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(242,237,228,0.35);
+    text-transform: uppercase;
+  }
+
+  .bg-frame:nth-child(1){ background: radial-gradient(circle at 30% 20%, #3a2f22, #16140f 70%); }
+  .bg-frame:nth-child(2){ background: radial-gradient(circle at 70% 60%, #2c2a1c, #16140f 70%); }
+  .bg-frame:nth-child(3){ background: radial-gradient(circle at 40% 80%, #33291c, #16140f 70%); }
+  .bg-frame:nth-child(4){ background: radial-gradient(circle at 60% 30%, #241f16, #16140f 70%); }
+  .bg-frame:nth-child(5){ background: radial-gradient(circle at 25% 55%, #362c1e, #16140f 70%); }
+  .bg-frame:nth-child(6){ background: radial-gradient(circle at 75% 25%, #2a2418, #16140f 70%); }
+
+  /* ---------- Fixed text overlay ---------- */
+  .text-overlay{
+    position: fixed;
+    left: 8vw;
+    bottom: 8vh;
+    z-index: 10;
+    max-width: 420px;
+    pointer-events: none;
+  }
+
+  .view{
+    display: none;
+  }
+
+  .view.active{
+    display: block;
+    animation: fade-in 0.35s ease;
+  }
+
+  @keyframes fade-in{
+    from{ opacity: 0; transform: translateY(6px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.6);
+  }
+
+  .view h1{
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    line-height: 1.05;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.65);
+  }
+
+  .view p{
+    color: var(--grey);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    text-shadow: 0 1px 14px rgba(0,0,0,0.6);
+  }
+
+  .view p + p{ margin-top: 10px; }
+
+  .view a{
+    pointer-events: auto;
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber-dim);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .view a:hover, .view a:focus-visible{
+    color: var(--amber);
+    border-color: var(--amber);
+    outline: none;
+  }
+
+  .contact-line{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Waffle menu button ---------- */
+  .waffle-btn{
+    position: fixed;
+    top: 32px;
+    left: 32px;
+    z-index: 20;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .waffle-btn span{
+    background: var(--paper);
+    border-radius: 1px;
+    width: 100%;
+    height: 100%;
+    transition: background 0.15s ease, transform 0.2s ease;
+  }
+
+  .waffle-btn:hover span,
+  .waffle-btn:focus-visible span{
+    background: var(--amber);
+  }
+
+  .waffle-btn[aria-expanded="true"] span{
+    background: var(--amber);
+  }
+
+  /* ---------- Waffle dropdown menu ---------- */
+  .waffle-menu{
+    position: fixed;
+    top: 80px;
+    left: 32px;
+    z-index: 20;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    min-width: 160px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+  }
+
+  .waffle-menu.open{ display: flex; }
+
+  .waffle-menu button{
+    background: none;
+    border: none;
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .waffle-menu button:hover,
+  .waffle-menu button:focus-visible{
+    color: var(--amber);
+    background: rgba(201,118,43,0.08);
+    outline: none;
+  }
+
+  .waffle-menu button.current{
+    color: var(--amber);
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px){
+    .text-overlay{
+      left: 5vw;
+      right: 5vw;
+      bottom: 5vh;
+      max-width: none;
+      padding: 22px 22px;
+    }
+    .waffle-btn{ top: 22px; left: 22px; }
+    .waffle-menu{ top: 68px; left: 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <button class="waffle-btn" id="waffleBtn" aria-label="Open menu" aria-expanded="false" aria-controls="waffleMenu">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="waffle-menu" id="waffleMenu">
+    <button type="button" data-view="home" class="current">Home</button>
+    <button type="button" data-view="about">About</button>
+    <button type="button" data-view="contact">Contact</button>
+  </nav>
+
+  <div class="bg-scroll">
+    <div class="bg-frame" data-tag="01 · replace with photo"></div>
+    <div class="bg-frame" data-tag="02 · replace with photo"></div>
+    <div class="bg-frame" data-tag="03 · replace with photo"></div>
+    <div class="bg-frame" data-tag="04 · replace with photo"></div>
+    <div class="bg-frame" data-tag="05 · replace with photo"></div>
+    <div class="bg-frame" data-tag="06 · replace with photo"></div>
+  </div>
+
+  <div class="text-overlay">
+    <div class="view active" data-view="home">
+      <div class="eyebrow">Photography — London</div>
+      <h1>Jane Doe</h1>
+      <p>Available light, unstaged moments, mostly shot on film.</p>
+    </div>
+
+    <div class="view" data-view="about">
+      <div class="eyebrow">About</div>
+      <p>I shoot mostly on weekends — streets, faces, weather, whatever's in front of me.</p>
+      <p>No studio, no crew, just a camera and a bit of patience.</p>
+    </div>
+
+    <div class="view" data-view="contact">
+      <div class="eyebrow">Contact</div>
+      <p class="contact-line"><a href="mailto:jane@example.com">jane@example.com</a></p>
+      <p class="contact-line"><a href="https://instagram.com/janedoe.photo" target="_blank" rel="noopener">@janedoe.photo</a></p>
+    </div>
+  </div>
+
+  <script>
+    const waffleBtn = document.getElementById('waffleBtn');
+    const waffleMenu = document.getElementById('waffleMenu');
+    const menuButtons = waffleMenu.querySelectorAll('button[data-view]');
+    const views = document.querySelectorAll('.view[data-view]');
+
+    function closeMenu(){
+      waffleMenu.classList.remove('open');
+      waffleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    waffleBtn.addEventListener('click', () => {
+      const isOpen = waffleMenu.classList.toggle('open');
+      waffleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!waffleMenu.contains(e.target) && !waffleBtn.contains(e.target)){
+        closeMenu();
+      }
+    });
+
+    menuButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-view');
+
+        views.forEach(v => v.classList.toggle('active', v.getAttribute('data-view') === target));
+        menuButtons.forEach(b => b.classList.toggle('current', b === btn));
+
+        closeMenu();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  </script>
+
+</body>
+</html>
