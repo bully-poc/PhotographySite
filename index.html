@@ -119,7 +119,7 @@
     font-size: 0.95rem;
   }
 
-  /* ---------- Waffle menu button ---------- */
+  /* ---------- Menu button (hamburger) ---------- */
   .waffle-btn{
     position: fixed;
     top: 32px;
@@ -127,10 +127,10 @@
     z-index: 20;
     width: 34px;
     height: 34px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -141,7 +141,7 @@
     background: var(--paper);
     border-radius: 1px;
     width: 100%;
-    height: 100%;
+    height: 3px;
     transition: background 0.15s ease, transform 0.2s ease;
   }
 
@@ -154,7 +154,7 @@
     background: var(--amber);
   }
 
-  /* ---------- Waffle dropdown menu ---------- */
+  /* ---------- Dropdown menu ---------- */
   .waffle-menu{
     position: fixed;
     top: 80px;
@@ -214,13 +214,12 @@
 
   <button class="waffle-btn" id="waffleBtn" aria-label="Open menu" aria-expanded="false" aria-controls="waffleMenu">
     <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
   </button>
 
   <nav class="waffle-menu" id="waffleMenu">
     <button type="button" data-view="home" class="current">Home</button>
     <button type="button" data-view="about">About</button>
+    <button type="button" data-view="portfolio">Portfolio</button>
     <button type="button" data-view="contact">Contact</button>
   </nav>
 
