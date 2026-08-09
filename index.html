@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jane Doe — Photography</title>
+<title>Benjamin Bull Photography</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -40,27 +40,15 @@
   .bg-frame{
     height: 100vh;
     width: 100%;
-    display: flex;
-    align-items: flex-end;
-    padding: 32px;
-    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
-  .bg-frame::after{
-    content: attr(data-tag);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: rgba(242,237,228,0.35);
-    text-transform: uppercase;
-  }
-
-  .bg-frame:nth-child(1){ background: radial-gradient(circle at 30% 20%, #3a2f22, #16140f 70%); }
-  .bg-frame:nth-child(2){ background: radial-gradient(circle at 70% 60%, #2c2a1c, #16140f 70%); }
-  .bg-frame:nth-child(3){ background: radial-gradient(circle at 40% 80%, #33291c, #16140f 70%); }
-  .bg-frame:nth-child(4){ background: radial-gradient(circle at 60% 30%, #241f16, #16140f 70%); }
-  .bg-frame:nth-child(5){ background: radial-gradient(circle at 25% 55%, #362c1e, #16140f 70%); }
-  .bg-frame:nth-child(6){ background: radial-gradient(circle at 75% 25%, #2a2418, #16140f 70%); }
+  .bg-frame.f1{ background-image: url('1.png'); }
+  .bg-frame.f2{ background-image: url('2.png'); }
+  .bg-frame.f3{ background-image: url('3.png'); }
+  .bg-frame.f4{ background-image: url('4.png'); }
 
   /* ---------- Fixed text overlay ---------- */
   .text-overlay{
@@ -237,12 +225,10 @@
   </nav>
 
   <div class="bg-scroll">
-    <div class="bg-frame" data-tag="01 · replace with photo"></div>
-    <div class="bg-frame" data-tag="02 · replace with photo"></div>
-    <div class="bg-frame" data-tag="03 · replace with photo"></div>
-    <div class="bg-frame" data-tag="04 · replace with photo"></div>
-    <div class="bg-frame" data-tag="05 · replace with photo"></div>
-    <div class="bg-frame" data-tag="06 · replace with photo"></div>
+    <div class="bg-frame f1"></div>
+    <div class="bg-frame f2"></div>
+    <div class="bg-frame f3"></div>
+    <div class="bg-frame f4"></div>
   </div>
 
   <div class="text-overlay">
